@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Page</title>
+</head>
+<body align="center">
+
+<h2>Registration Form</h2>
+
+<label for="username">User Name: </label>
+<input type="text" id="username" placeholder="Enter username"><br><br>
+
+<label>Email:</label>
+<input type="text" id="email" placeholder="Enter email"><br><br>
+
+<label>Password:</label>
+<input type="password" id="password" placeholder="Enter password"><br><br>
+
+<label>Confirm Password:</label>
+<input type="password" id="cpassword" placeholder="Re-enter password"><br><br>
+
+<button type="button" onclick="validateForm()">Register</button>
+
+<p id="message" style="color:red;"></p>
+
+<script>
+function validateForm() {
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+    var confirmPassword = document.getElementById("cpassword").value;
+
+    // Email format validation using regular expression
+    var emailPattern = /^[a-z0-9]+@[a-z]+\.[a-z]+$/;
+    if (!emailPattern.test(email)) {
+        document.getElementById("message").innerHTML =
+            "Please enter a valid email address";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        document.getElementById("message").innerHTML =
+            "Password and Confirm Password do not match";
+        return;
+    }
+
+    document.getElementById("message").style.color = "green";
+    document.getElementById("message").innerHTML =
+        "Registration successful";
+}
+</script>
+
+</body>
+</html>
